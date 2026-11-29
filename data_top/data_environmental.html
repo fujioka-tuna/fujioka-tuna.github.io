@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>海の様子 | 三保地引網</title>
+  <title data-text-en="Sea Conditions | Miho Beach Seine Research Project">海の様子 | 三保地引網</title>
   <link rel="icon" href="/tab_icon.jpg?v=381fe438e57a" type="image/jpeg">
   <link rel="stylesheet" href="/common.css?v=2fa964d52e86">
   
@@ -37,15 +37,16 @@
         <h1 class="page-title lang-ja">海の様子</h1>
         <h1 class="page-title lang-en" style="display:none;">Sea Conditions</h1>
         <p class="page-subtitle lang-ja">地引網を行った日の水温や天候などの環境データです。</p>
-        <p class="page-subtitle lang-en" style="display:none;">Environmental data such as water temperature and weather on event days.The database does not support English.</p>
+        <p class="page-subtitle lang-en" style="display:none;">Explore water temperature, weather, and other environmental data recorded on beach seine survey days. The database interface is available in Japanese only.</p>
     </div>
     
     <div class="main-content">
         <div class="container">
             
             <div class="shiny-embed-container">
-                <iframe src="https://chee678.shinyapps.io/shiny_env/">
-                    <p>お使いのブラウザは iframe をサポートしていません。</p>
+                <iframe title="海の様子" data-title-en="Sea Conditions" src="https://chee678.shinyapps.io/shiny_env/">
+                    <p class="lang-ja">お使いのブラウザは iframe をサポートしていません。</p>
+                    <p class="lang-en" style="display:none;">Your browser does not support embedded frames.</p>
                 </iframe>
             </div>
 
@@ -55,7 +56,7 @@
 
   <div id="footer-placeholder"></div>
 
-  <script src="/common.js?v=3c736a3e2fb3"></script>
+  <script src="/common.js?v=7e668e50ae2c"></script>
 
 </body>
 </html>

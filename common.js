@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
     restoreLanguage();
     window.addEventListener('pageshow', restoreLanguage);
 
-    fetch('/header.html?v=b711d3e1445c', { cache: 'no-store' })
+    fetch('/header.html?v=f910b5017d77', { cache: 'no-store' })
         .then(response => response.ok ? response.text() : Promise.reject('File not found'))
         .then(data => {
             document.getElementById('header-placeholder').innerHTML = data;
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch(error => console.error('Error loading header:', error));
 
-    fetch('/footer.html?v=28555e505ad7', { cache: 'no-store' })
+    fetch('/footer.html?v=210ff7520ad0', { cache: 'no-store' })
         .then(response => response.ok ? response.text() : Promise.reject('File not found'))
         .then(data => {
             document.getElementById('footer-placeholder').innerHTML = data;
@@ -157,6 +157,20 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         document.querySelectorAll('.lang-en').forEach(el => {
             el.style.display = currentLang === 'en' ? '' : 'none';
+        });
+        ['text', 'alt', 'title', 'aria-label'].forEach(attribute => {
+            document.querySelectorAll(`[data-${attribute}-en]`).forEach(el => {
+                const japaneseKey = `data-${attribute}-ja`;
+                if (!el.hasAttribute(japaneseKey)) {
+                    el.setAttribute(japaneseKey, attribute === 'text' ? el.textContent : el.getAttribute(attribute));
+                }
+                const value = el.getAttribute(`data-${attribute}-${currentLang}`);
+                if (attribute === 'text') {
+                    el.textContent = value;
+                } else {
+                    el.setAttribute(attribute, value);
+                }
+            });
         });
         updateLanguageLinks();
     }

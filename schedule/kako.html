@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>調査日ごとの概要 | 三保地引網</title>
+  <title data-text-en="Past Survey Dates | Miho Beach Seine Research Project">調査日ごとの概要 | 三保地引網</title>
   <link rel="icon" href="/tab_icon.jpg?v=381fe438e57a" type="image/jpeg">
   <link rel="stylesheet" href="/common.css?v=2fa964d52e86">
 </head>
@@ -14,36 +14,36 @@
   <main>
     <div class="page-header">
         <h1 class="page-title lang-ja">過去の調査日</h1>
-        <h1 class="page-title lang-en" style="display:none;">Daily Summary</h1>
+        <h1 class="page-title lang-en" style="display:none;">Past Survey Dates</h1>
         <p class="page-subtitle lang-ja">調査を実施した日に色がついています。カレンダーから日付を選択すると、その日のコメントを確認できます。</p>
-        <p class="page-subtitle lang-en" style="display:none;">Select a date from the calendar to view catch data and sea conditions for that day.</p>
+        <p class="page-subtitle lang-en" style="display:none;">Highlighted dates mark our survey days. Select a date to read a short note about that day.</p>
     </div>
     <div class="main-content">
         <div class="container">
             <div class="calendar-container past-calendar">
                 <div class="calendar-header">
-                    <button id="prev-month-btn">&lt;</button>
-                    <h2 id="month-year"></h2>
-                    <button id="next-month-btn">&gt;</button>
+                    <button id="prev-month-btn" aria-label="前の月" data-aria-label-en="Previous month">&lt;</button>
+                    <h2 id="month-year"><span id="month-year-ja" class="lang-ja"></span><span id="month-year-en" class="lang-en" style="display:none;"></span></h2>
+                    <button id="next-month-btn" aria-label="次の月" data-aria-label-en="Next month">&gt;</button>
                 </div>
                 <div class="calendar-grid" id="weekdays">
-                    <div class="day-name">日</div>
-                    <div class="day-name">月</div>
-                    <div class="day-name">火</div>
-                    <div class="day-name">水</div>
-                    <div class="day-name">木</div>
-                    <div class="day-name">金</div>
-                    <div class="day-name">土</div>
+                    <div class="day-name"><span class="lang-ja">日</span><span class="lang-en" style="display:none;">Sun</span></div>
+                    <div class="day-name"><span class="lang-ja">月</span><span class="lang-en" style="display:none;">Mon</span></div>
+                    <div class="day-name"><span class="lang-ja">火</span><span class="lang-en" style="display:none;">Tue</span></div>
+                    <div class="day-name"><span class="lang-ja">水</span><span class="lang-en" style="display:none;">Wed</span></div>
+                    <div class="day-name"><span class="lang-ja">木</span><span class="lang-en" style="display:none;">Thu</span></div>
+                    <div class="day-name"><span class="lang-ja">金</span><span class="lang-en" style="display:none;">Fri</span></div>
+                    <div class="day-name"><span class="lang-ja">土</span><span class="lang-en" style="display:none;">Sat</span></div>
                 </div>
                 <div class="calendar-grid" id="calendar-days"></div>
             </div>
 
             <div id="summary-container">
                 <h3 id="summary-date" class="lang-ja">日付を選択してください</h3>
-                <h3 id="summary-date-en" class="lang-en" style="display:none;">Please select a date</h3>
+                <h3 id="summary-date-en" class="lang-en" style="display:none;">Select a Date</h3>
                 <div id="summary-content">
                     <p class="lang-ja">ここに選択した日付のデータが表示されます。</p>
-                    <p class="lang-en" style="display:none;">Data for the selected date will be displayed here.</p>
+                    <p class="lang-en" style="display:none;">Notes for the selected date will appear here.</p>
                 </div>
             </div>
         </div>
@@ -54,7 +54,8 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      const monthYearElement = document.getElementById('month-year');
+      const monthYearJaElement = document.getElementById('month-year-ja');
+      const monthYearEnElement = document.getElementById('month-year-en');
       const calendarDaysElement = document.getElementById('calendar-days');
       const prevMonthBtn = document.getElementById('prev-month-btn');
       const nextMonthBtn = document.getElementById('next-month-btn');
@@ -176,13 +177,17 @@
           });
       };
       
-      const formatSummary = (str) => escapeHTML(str).replace(/\n/g, '<br>');
+      const formatSummary = (str, language) => {
+          const text = language === 'en' ? (str || '').replace(/[~〜～]+/g, '--') : str;
+          return escapeHTML(text).replace(/\n/g, '<br>');
+      };
 
       function renderCalendar() {
         const year = currentDate.getFullYear();
         const month = currentDate.getMonth();
 
-        monthYearElement.textContent = `${year}年 ${month + 1}月`;
+        monthYearJaElement.textContent = `${year}年 ${month + 1}月`;
+        monthYearEnElement.textContent = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long' }).format(currentDate);
         calendarDaysElement.innerHTML = '';
 
         const firstDayOfMonth = new Date(year, month, 1).getDay();
@@ -210,17 +215,17 @@
               dayDiv.classList.add('selected');
               
               summaryDateElement.textContent = `${year}年${month + 1}月${i}日の概要`;
-              summaryDateEnElement.textContent = `Summary for ${year}-${month + 1}-${i}`;
+              summaryDateEnElement.textContent = 'Survey Notes for ' + new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(year, month, i));
 
               const data = eventData[dateString];
               if (data) {
                   summaryContentElement.innerHTML = 
                       `<p class="lang-ja">${formatSummary(data.ja)}</p>` +
-                      `<p class="lang-en" style="display:none;">${formatSummary(data.en)}</p>`;
+                      `<p class="lang-en" style="display:none;">${formatSummary(data.en, 'en')}</p>`;
               } else {
                   summaryContentElement.innerHTML = 
                       `<p class="lang-ja">この日のデータはありません。</p>` +
-                      `<p class="lang-en" style="display:none;">No data available for this day.</p>`;
+                      `<p class="lang-en" style="display:none;">No survey notes are available for this date.</p>`;
               }
               
               if (typeof setLanguage === 'function') {
@@ -249,7 +254,7 @@
     });
   </script>
 
-  <script src="/common.js?v=3c736a3e2fb3"></script>
+  <script src="/common.js?v=7e668e50ae2c"></script>
 
 </body>
 </html>
