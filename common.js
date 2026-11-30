@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
     restoreLanguage();
     window.addEventListener('pageshow', restoreLanguage);
 
-    fetch('/header.html?v=f910b5017d77', { cache: 'no-store' })
+    fetch('/header.html?v=dc43c6a26cce', { cache: 'no-store' })
         .then(response => response.ok ? response.text() : Promise.reject('File not found'))
         .then(data => {
             document.getElementById('header-placeholder').innerHTML = data;
@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
         })
         .catch(error => console.error('Error loading header:', error));
 
-    fetch('/footer.html?v=210ff7520ad0', { cache: 'no-store' })
+    fetch('/footer.html?v=e9330e6441ce', { cache: 'no-store' })
         .then(response => response.ok ? response.text() : Promise.reject('File not found'))
         .then(data => {
             document.getElementById('footer-placeholder').innerHTML = data;
@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (langToggleBtn) {
             langToggleBtn.addEventListener('click', function () {
                 window.setLanguage(currentLang === 'ja' ? 'en' : 'ja');
+                updateLanguageUrl();
                 closeOtherDropdowns(null); 
             });
         }
@@ -175,7 +176,8 @@ document.addEventListener('DOMContentLoaded', function () {
         updateLanguageLinks();
     }
 
-    function updateLanguageLinks() {
+    // Change the current URL only after the visitor selects a language.
+    function updateLanguageUrl() {
         const currentUrl = new URL(window.location.href);
         currentUrl.searchParams.set('lang', currentLang);
         if (currentUrl.href !== window.location.href) {
@@ -183,6 +185,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 window.history.replaceState(window.history.state, '', currentUrl.pathname + currentUrl.search + currentUrl.hash);
             } catch (error) {}
         }
+    }
+
+    function updateLanguageLinks() {
         document.querySelectorAll('a[href]').forEach(link => {
             const href = link.getAttribute('href');
             if (!href || href.startsWith('#') || link.hasAttribute('download')) {
