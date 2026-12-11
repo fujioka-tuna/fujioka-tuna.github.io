@@ -125,7 +125,7 @@ html.fish-gallery-open {
 }
 
 .gallery-card[aria-current="true"] {
-  border-color: var(--accent-color);
+  border-color: #777;
   opacity: 1;
   cursor: zoom-in;
 }
@@ -212,7 +212,7 @@ html.fish-gallery-open {
 }
 
 .gallery-thumbnail[aria-current="true"] {
-  border-color: var(--accent-color);
+  border-color: #777;
   opacity: 1;
 }
 
@@ -274,7 +274,7 @@ html.fish-gallery-open {
 .gallery-arrow:focus-visible,
 .gallery-card:focus-visible,
 .gallery-thumbnail:focus-visible {
-  outline: 3px solid var(--accent-color);
+  outline: 3px solid #777;
   outline-offset: 3px;
 }
 

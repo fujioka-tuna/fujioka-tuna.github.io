@@ -204,5 +204,4 @@ document.addEventListener('DOMContentLoaded', function () {
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resizeCarousel).observe(viewport);
 
     document.getElementById('gallery-launch-area').hidden = false;
-    openGallery();
 });
