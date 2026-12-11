@@ -7,6 +7,7 @@
   <link rel="icon" href="/tab_icon.jpg?v=381fe438e57a" type="image/jpeg">
   
   <link rel="stylesheet" href="/common.css?v=a8cdd084516e">
+  <link rel="stylesheet" href="/data_top/zukan-gallery.css?v=ddd24c3bc030">
   
   <style>
     .main-content {
@@ -155,6 +156,13 @@
         <h1 class="page-title lang-en" style="display:none;">Miho Marine Life Guide</h1>
         <p class="page-subtitle lang-ja">地引網で獲れる生き物たち</p>
         <p class="page-subtitle lang-en" style="display:none;">Marine life caught in our beach seine nets</p>
+
+        <div class="gallery-launch-area" id="gallery-launch-area" hidden>
+            <button class="gallery-launch" id="open-fish-gallery" type="button" aria-haspopup="dialog">
+                <span class="lang-ja">写真から生き物を選ぶ</span>
+                <span class="lang-en" style="display:none;">Browse Photos</span>
+            </button>
+        </div>
 
         <div class="kids-link-area">
             <a href="../data_top/kids.html" class="kids-btn">
@@ -630,7 +638,53 @@
 
   <div id="footer-placeholder"></div>
 
+  <dialog class="fish-gallery-dialog" id="fish-gallery-dialog" aria-labelledby="fish-gallery-title" aria-describedby="fish-gallery-hint">
+    <div class="gallery-header">
+      <h2 id="fish-gallery-title">
+        <span class="lang-ja">生き物図鑑</span>
+        <span class="lang-en" style="display:none;">Marine Life Gallery</span>
+      </h2>
+      <button class="gallery-close" id="close-fish-gallery" type="button" aria-label="閉じて一覧を見る" data-aria-label-en="Close and view the list">
+        <span aria-hidden="true">×</span>
+        <span class="lang-ja">一覧を見る</span>
+        <span class="lang-en" style="display:none;">View list</span>
+      </button>
+    </div>
+    <div class="gallery-viewport" id="fish-gallery-viewport">
+      <div class="gallery-ring" id="fish-gallery-ring"></div>
+      <button class="gallery-arrow gallery-arrow-prev" id="previous-fish-photo" type="button" aria-label="前の写真を選ぶ" data-aria-label-en="Select previous photo"><span aria-hidden="true">‹</span></button>
+      <button class="gallery-arrow gallery-arrow-next" id="next-fish-photo" type="button" aria-label="次の写真を選ぶ" data-aria-label-en="Select next photo"><span aria-hidden="true">›</span></button>
+    </div>
+    <div class="gallery-caption">
+      <div>
+        <h3 id="selected-fish-name" aria-live="polite" aria-atomic="true"></h3>
+        <p id="fish-gallery-hint">
+          <span class="lang-ja">左右に回して選び、中央の写真を押すと詳しい情報が見られます。</span>
+          <span class="lang-en" style="display:none;">Rotate to choose a photo, then tap the center photo for details.</span>
+        </p>
+      </div>
+      <output id="fish-photo-count" aria-label="写真の位置" data-aria-label-en="Photo position"></output>
+    </div>
+    <div class="gallery-thumbnails" id="fish-gallery-thumbnails" role="group" aria-label="すべての写真から選ぶ" data-aria-label-en="Choose from all photos"></div>
+  </dialog>
+
+  <dialog class="fish-info-dialog" id="fish-info-dialog" aria-labelledby="fish-info-title">
+    <div class="fish-info-header">
+      <h2 id="fish-info-title">
+        <span class="lang-ja">生き物の情報</span>
+        <span class="lang-en" style="display:none;">Marine Life Details</span>
+      </h2>
+      <button class="gallery-close" id="close-fish-info" type="button" aria-label="情報を閉じて写真に戻る" data-aria-label-en="Close details and return to photos" autofocus>
+        <span aria-hidden="true">×</span>
+        <span class="lang-ja">閉じる</span>
+        <span class="lang-en" style="display:none;">Close</span>
+      </button>
+    </div>
+    <div id="fish-info-content"></div>
+  </dialog>
+
   <script src="/common.js?v=2b866572a93f"></script>
+  <script src="/data_top/zukan-gallery.js?v=94d834c7bba9"></script>
 
 </body>
 </html>
