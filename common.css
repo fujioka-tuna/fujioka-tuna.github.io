@@ -138,6 +138,8 @@ a {
   min-width: 220px;
   box-shadow: 0 8px 16px rgba(0,0,0,0.1);
   flex-direction: column;
+  align-items: stretch;
+  text-align: left;
   z-index: 1000;
   border-radius: 0 0 8px 8px;
   overflow: hidden;
@@ -165,9 +167,10 @@ a {
 .navbar .database-menu {
   align-items: stretch;
 }
-.navbar .database-overview > a {
-  color: var(--accent-color);
-  font-weight: 600;
+.navbar .database-overview > a,
+.navbar .database-overview > a:hover {
+  color: var(--text-primary);
+  font-weight: 700;
 }
 .navbar .database-children {
   display: flex;
@@ -190,7 +193,7 @@ a {
   content: '';
   position: absolute;
   left: -0.75rem;
-  border-color: #b6cbc9;
+  border-color: #bfbfbf;
   border-style: solid;
   border-width: 0;
   pointer-events: none;
