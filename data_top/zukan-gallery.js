@@ -16,11 +16,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const counter = document.getElementById('fish-photo-count');
     const infoContent = document.getElementById('fish-info-content');
     const launch = document.getElementById('open-fish-gallery');
+    const detailsButton = document.getElementById('open-fish-info');
     const angle = 360 / photos.length;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let position = 0;
     let touchStart = null;
     let ignoreClickUntil = 0;
+    let infoReturnTarget = null;
 
     function language() {
         return document.documentElement.lang === 'en' ? 'en' : 'ja';
@@ -139,7 +141,8 @@ document.addEventListener('DOMContentLoaded', function () {
         cards[currentIndex()].focus({ preventScroll: true });
     }
 
-    function openInfo() {
+    function openInfo(trigger) {
+        infoReturnTarget = trigger || cards[currentIndex()];
         const photo = photos[currentIndex()];
         const image = photo.image.cloneNode();
         image.className = 'fish-info-photo';
@@ -161,6 +164,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     document.getElementById('close-fish-gallery').addEventListener('click', () => gallery.close());
     document.getElementById('close-fish-info').addEventListener('click', () => info.close());
+    detailsButton.addEventListener('click', () => openInfo(detailsButton));
     launch.addEventListener('click', openGallery);
     gallery.addEventListener('close', function () {
         if (info.open) info.close();
@@ -168,7 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
         launch.focus({ preventScroll: true });
     });
     info.addEventListener('close', function () {
-        if (gallery.open) cards[currentIndex()].focus({ preventScroll: true });
+        if (gallery.open) infoReturnTarget.focus({ preventScroll: true });
     });
     info.addEventListener('click', function (event) {
         if (event.target !== info) return;

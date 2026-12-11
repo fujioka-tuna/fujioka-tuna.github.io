@@ -7,6 +7,7 @@ html.fish-gallery-open {
 }
 
 .gallery-launch,
+.gallery-details,
 .gallery-close,
 .gallery-arrow,
 .gallery-card,
@@ -17,13 +18,21 @@ html.fish-gallery-open {
   -webkit-tap-highlight-color: transparent;
 }
 
-.gallery-launch {
+.gallery-launch,
+.gallery-details {
   padding: 0.75rem 1.5rem;
   border: 1px solid #444;
   border-radius: 50px;
   background: #444;
   color: #fff;
   font-weight: 600;
+}
+
+.gallery-details {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .fish-gallery-dialog {
@@ -185,6 +194,13 @@ html.fish-gallery-open {
   line-height: 1.5;
 }
 
+.gallery-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
 #fish-photo-count {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -257,7 +273,8 @@ html.fish-gallery-open {
   background: #fff3f0;
 }
 
-.gallery-launch:hover {
+.gallery-launch:hover,
+.gallery-details:hover {
   background: #333;
   border-color: #333;
 }
@@ -268,6 +285,7 @@ html.fish-gallery-open {
 }
 
 .gallery-launch:focus-visible,
+.gallery-details:focus-visible,
 .gallery-close:focus-visible,
 .gallery-arrow:focus-visible,
 .gallery-card:focus-visible,

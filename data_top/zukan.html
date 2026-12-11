@@ -7,7 +7,7 @@
   <link rel="icon" href="/tab_icon.jpg?v=381fe438e57a" type="image/jpeg">
   
   <link rel="stylesheet" href="/common.css?v=a8cdd084516e">
-  <link rel="stylesheet" href="/data_top/zukan-gallery.css?v=008ffacc7143">
+  <link rel="stylesheet" href="/data_top/zukan-gallery.css?v=5f2c7337778e">
   
   <style>
     .main-content {
@@ -656,8 +656,12 @@
       <button class="gallery-arrow gallery-arrow-next" id="next-fish-photo" type="button" aria-label="次の写真を選ぶ" data-aria-label-en="Select next photo"><span aria-hidden="true">›</span></button>
     </div>
     <div class="gallery-caption">
-      <div>
+      <div class="gallery-selection">
         <h3 id="selected-fish-name" aria-live="polite" aria-atomic="true"></h3>
+        <button class="gallery-details" id="open-fish-info" type="button" aria-haspopup="dialog" aria-controls="fish-info-dialog">
+          <span class="lang-ja">詳しくみる</span>
+          <span class="lang-en" style="display:none;">View details</span>
+        </button>
       </div>
       <output id="fish-photo-count" aria-label="写真の位置" data-aria-label-en="Photo position"></output>
     </div>
@@ -680,7 +684,7 @@
   </dialog>
 
   <script src="/common.js?v=2b866572a93f"></script>
-  <script src="/data_top/zukan-gallery.js?v=9de0bab2ad5e"></script>
+  <script src="/data_top/zukan-gallery.js?v=98025c70a56b"></script>
 
 </body>
 </html>
