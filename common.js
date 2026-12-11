@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
     restoreLanguage();
     window.addEventListener('pageshow', restoreLanguage);
 
-    fetch('/header.html?v=dc43c6a26cce', { cache: 'no-store' })
+    fetch('/header.html?v=98118763f2e9', { cache: 'no-store' })
         .then(response => response.ok ? response.text() : Promise.reject('File not found'))
         .then(data => {
             document.getElementById('header-placeholder').innerHTML = data;
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function () {
     
     // --- 3. 共通のヘルパー関数 ---
     function closeOtherDropdowns(exceptThis) {
-        document.querySelectorAll('.navbar .dropdown ul').forEach(function (submenu) {
+        document.querySelectorAll('.navbar .dropdown > ul').forEach(function (submenu) {
             if (submenu !== exceptThis) {
                 submenu.classList.remove('show');
                 if (submenu.parentElement) {
