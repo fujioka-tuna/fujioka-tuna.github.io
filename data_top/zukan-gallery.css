@@ -67,6 +67,10 @@ html.fish-gallery-open {
   line-height: 1.4;
 }
 
+.gallery-header h2 {
+  font-size: 1.6rem;
+}
+
 .gallery-close {
   display: flex;
   align-items: center;
@@ -181,12 +185,6 @@ html.fish-gallery-open {
   line-height: 1.5;
 }
 
-.gallery-caption p {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-
 #fish-photo-count {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
@@ -283,7 +281,9 @@ html.fish-gallery-open {
   .fish-info-header {
     padding: 0.75rem 1rem;
   }
-  .gallery-header h2,
+  .gallery-header h2 {
+    font-size: 1.25rem;
+  }
   .fish-info-header h2 {
     font-size: 1rem;
   }
