@@ -8,28 +8,28 @@
 
   <style>
     .main-content {
-        background-color: #FFF9E5;
+        background-color: #F0FAFF;
         font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", sans-serif;
-        color: #5D4037;
+        color: #31556A;
         padding: 4rem 0;
     }
 
     .page-header {
-        background-color: #FFB74D;
+        background-color: #B3E5FC;
         text-align: center;
         padding: 3rem 1rem;
-        border-bottom: 5px solid #F57C00;
+        border-bottom: 5px solid #4FC3F7;
     }
 
     .page-title {
         font-size: 2.5rem;
-        color: #FFF;
-        text-shadow: 2px 2px 0px #E65100;
+        color: #075985;
+        text-shadow: 2px 2px 0px #E1F5FE;
         margin-bottom: 0.5rem;
     }
 
     .page-subtitle {
-        color: #FFF;
+        color: #075985;
         font-size: 1.2rem;
         font-weight: bold;
     }
@@ -40,12 +40,12 @@
     .back-btn {
         display: inline-block;
         background-color: #FFF;
-        color: #F57C00;
+        color: #0369A1;
         padding: 0.5rem 1.5rem;
         text-decoration: none;
-        border-radius: 30px;
+        border-radius: 12px;
         font-weight: bold;
-        box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        box-shadow: 0 4px 0 rgba(3, 105, 161, 0.14);
         transition: transform 0.2s;
     }
     .back-btn:hover {
@@ -54,7 +54,7 @@
 
     .kids-card {
         background-color: #ffffff;
-        border-top: 4px solid #FFCC80;
+        border-top: 4px solid #81D4FA;
         margin-bottom: 3rem;
         padding: 2rem;
     }
@@ -69,15 +69,15 @@
         object-fit: cover;
         
         border-radius: 15px;
-        border: 2px solid #EEE;
+        border: 2px solid #D7EEF9;
         display: block;
         margin: 0 auto 1.5rem auto;
     }
 
     .fish-name {
         font-size: 1.8rem;
-        color: #E65100;
-        border-bottom: 3px dashed #FFB74D;
+        color: #0369A1;
+        border-bottom: 3px dashed #81D4FA;
         padding-bottom: 0.5rem;
         margin-bottom: 1.5rem;
         text-align: center;
@@ -85,12 +85,28 @@
 
     .kids-details dt {
         font-weight: bold;
-        background-color: #FFE0B2;
+        background-color: #E1F5FE;
         padding: 0.4rem 1rem;
         border-radius: 6px;
         margin-bottom: 0.5rem;
-        color: #E65100;
-        display: inline-block;
+        color: #075985;
+        display: inline-flex;
+        align-items: flex-end;
+        line-height: 1.4;
+    }
+
+    /* Include both the reading and the base text in each label's height. */
+    .kids-details dt ruby {
+        display: inline-flex;
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .kids-details dt rt {
+        display: block;
+        font-size: 0.55em;
+        line-height: 1.2;
+        white-space: nowrap;
     }
     
     .kids-details dd {
